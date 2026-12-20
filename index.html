@@ -36,7 +36,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-   .brand-bar {
+    .brand-bar {
       max-width: 1180px;
       margin: 0 auto;
       padding: 16px 20px 12px;
@@ -46,6 +46,20 @@
       justify-content: center;
       text-align: center;
       gap: 4px;
+    }
+
+    .brand-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .brand-btn:hover .brand-title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .brand-title {
@@ -97,7 +111,7 @@
       background: var(--bg-surface);
     }
 
-    /* 본문 레이아웃: 좌측 세로 하위 게시판 + 우측 콘텐츠 */
+    /* 게시판 모드 레이아웃: 좌측 세로 하위 게시판 + 우측 콘텐츠 */
     .layout {
       max-width: 1180px;
       margin: 0 auto;
@@ -110,7 +124,7 @@
 
     .side-nav {
       position: sticky;
-      top: 112px;
+      top: 116px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -155,6 +169,115 @@
 
     .content {
       min-width: 0;
+    }
+
+    /* 홈 대시보드 레이아웃: 좌 공지 / 중 일정표 / 우 최신글 */
+    .home-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.25fr) minmax(250px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--bg-silver);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .panel-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .panel-link:hover {
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+
+    .mini-post {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-silver);
+      cursor: pointer;
+    }
+
+    .mini-post:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mini-post:hover .mini-title {
+      text-decoration: underline;
+    }
+
+    .mini-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .mini-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schedule-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 12px;
+      background: #fafbfc;
+    }
+
+    .schedule-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .schedule-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 3px 0 2px;
+    }
+
+    .schedule-loc {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     .board-banner {
@@ -297,10 +420,10 @@
       background: var(--bg-surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 28px 20px;
+      padding: 24px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .notice-local {
@@ -309,15 +432,25 @@
       margin-top: 10px;
     }
 
-    /* 모바일 대응: 좌측 메뉴를 가로 스크롤 바로 전환 */
+    @media (max-width: 980px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 820px) {
+      .top-nav {
+        justify-content: flex-start;
+      }
+
       .layout {
         grid-template-columns: 1fr;
         padding: 14px;
         gap: 12px;
       }
-      .top-nav {
-        justify-content: flex-start;
+
+      .home-wrap {
+        padding: 14px;
       }
 
       .side-nav {
@@ -344,16 +477,15 @@
 <body>
   <header class="site-header">
     <div class="brand-bar">
-      <h1 class="brand-title">A지구 히어로 협회</h1>
+      <button type="button" class="brand-btn" onclick="goHome()" title="홈으로 이동">
+        <h1 class="brand-title">A지구 히어로 협회</h1>
+      </button>
       <span class="brand-sub">PUBLIC ARCHIVE · WHITE SILVER</span>
     </div>
     <nav class="top-nav" id="topNav" aria-label="주요 카테고리"></nav>
   </header>
 
-  <div class="layout">
-    <aside class="side-nav" id="sideNav" aria-label="하위 게시판"></aside>
-    <main class="content" id="content"></main>
-  </div>
+  <div id="viewRoot"></div>
 
   <script>
     const MENU = {
@@ -366,30 +498,23 @@
 
     const STAFF_CATEGORIES = new Set(["협회원"]);
 
+    const SCHEDULES = [
+      { date: "2026-12-22 (화)", title: "3팀 중앙광장 공개 순찰", loc: "A지구 중앙광장" },
+      { date: "2026-12-24 (목)", title: "동절기 지하 대피소 합동 점검", loc: "남동역 연계 구간" },
+      { date: "2026-12-26 (토)", title: "시민 안전 캠페인 및 사인회", loc: "협회 로비 · 야외 데크" },
+      { date: "2026-12-30 (수)", title: "연말 대응 태세 브리핑", loc: "총괄본부 브리핑룸" }
+    ];
+
     const POSTS = [
       {
-        id: "intro-greeting",
-        category: "협회 소개",
-        board: "협회장 인삿말",
-        date: "2026-12-01",
-        author: "협회장실",
-        title: "A지구 시민 여러분과 현장 요원께 드리는 말씀",
-        body: "A지구 히어로 협회는 재난 대응과 치안 보조를 넘어, 시민이 안심하고 일상을 이어갈 수 있는 공공 안전망을 지향합니다.\n\n공개 열람 구역과 협회원 열람 구역 모두 별도 제한 없이 개방되어 있으니 기록을 자유롭게 확인해 주시기 바랍니다.",
-        reactions: { like: 84, cheer: 21 },
-        comments: [
-          { who: "기록실 김인턴", role: "기록관리국", time: "2시간 전", text: "인삿말 전문 반영 완료했습니다." },
-          { who: "시민_남동", role: "외부 열람", time: "1시간 전", text: "조직도랑 같이 보니까 이해가 빠르네요." }
-        ]
-      },
-      {
-        id: "intro-org",
-        category: "협회 소개",
-        board: "조직도",
-        date: "2026-12-03",
-        author: "기획조정국",
-        title: "A지구 히어로 협회 부서 편제 요약",
-        body: "총괄본부 아래 현장대응국, 기록관리국, 대외협력국, 지원행정국이 운영됩니다.",
-        reactions: { like: 39, cheer: 4 },
+        id: "notice-alert",
+        category: "공지사항",
+        board: "도움 및 지원",
+        date: "2026-12-20",
+        author: "지원행정국",
+        title: "재난 피해 시민 긴급 지원 창구 안내",
+        body: "현장 대피소 접수 및 심리 상담 연계 절차를 공지합니다.",
+        reactions: { like: 74, cheer: 19 },
         comments: []
       },
       {
@@ -406,6 +531,17 @@
         ]
       },
       {
+        id: "notice-event",
+        category: "공지사항",
+        board: "행사 안내",
+        date: "2026-12-14",
+        author: "대외협력국",
+        title: "연말 협회 견학 프로그램 신청 마감 공지",
+        body: "공개 구역 견학 명단이 확정되었습니다.",
+        reactions: { like: 28, cheer: 3 },
+        comments: []
+      },
+      {
         id: "news-press",
         category: "최근소식",
         board: "보도자료",
@@ -417,15 +553,39 @@
         comments: []
       },
       {
+        id: "news-volunteer",
+        category: "최근소식",
+        board: "봉사 소식",
+        date: "2026-12-16",
+        author: "사회공헌팀",
+        title: "방한용품 나눔 봉사 현장 기록",
+        body: "외부 협력원과 함께 취약 지구 방한 키트를 전달했습니다.",
+        reactions: { like: 88, cheer: 26 },
+        comments: []
+      },
+      {
         id: "archive-public",
         category: "자료실",
         board: "공개자료",
-        date: "2026-12-12",
+        date: "2026-12-17",
         author: "자료열람실",
         title: "시민 행동요령 요약본 (2026 개정판)",
         body: "정전·붕괴·유해물질 경보 시 1차 대피 체크리스트를 정리한 문서입니다.",
         reactions: { like: 95, cheer: 12 },
         comments: []
+      },
+      {
+        id: "intro-greeting",
+        category: "협회 소개",
+        board: "협회장 인삿말",
+        date: "2026-12-01",
+        author: "협회장실",
+        title: "A지구 시민 여러분과 현장 요원께 드리는 말씀",
+        body: "A지구 히어로 협회는 재난 대응과 치안 보조를 넘어, 시민이 안심하고 일상을 이어갈 수 있는 공공 안전망을 지향합니다.",
+        reactions: { like: 84, cheer: 21 },
+        comments: [
+          { who: "기록실 김인턴", role: "기록관리국", time: "2시간 전", text: "인삿말 전문 반영 완료했습니다." }
+        ]
       },
       {
         id: "archive-private",
@@ -434,11 +594,9 @@
         date: "2026-12-15",
         author: "보안문서고",
         title: "[열람개방] 내부 장비 점검 체크리스트 v4",
-        body: "현재 아카이브 전환에 따라 외부 방문자도 본문 열람이 가능합니다. 출동 전 절연 저항 수치를 재확인하세요.",
+        body: "현재 아카이브 전환에 따라 외부 방문자도 본문 열람이 가능합니다.",
         reactions: { like: 19, cheer: 2 },
-        comments: [
-          { who: "정비반장 한", role: "지원국", time: "어제", text: "비공개 태그만 남아 있고 열람은 열려 있습니다." }
-        ]
+        comments: []
       },
       {
         id: "member-anon",
@@ -450,8 +608,7 @@
         body: "오늘 아침부터 향이 확 다르던데 예산 남아서 바뀐 건지 아시는 분 계신가요.",
         reactions: { like: 112, cheer: 47 },
         comments: [
-          { who: "익명_19", role: "협회원", time: "18분 전", text: "복지포인트 정산 잔액으로 테스트 중이래요." },
-          { who: "기록실 김인턴", role: "기록관리국", time: "6분 전", text: "기록실엔 커피 안 내려주나요..." }
+          { who: "익명_19", role: "협회원", time: "18분 전", text: "복지포인트 정산 잔액으로 테스트 중이래요." }
         ]
       }
     ];
@@ -460,12 +617,13 @@
     const storedReactions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     const topCategories = Object.keys(MENU);
-    let activeCategory = topCategories[0];
-    let activeBoard = MENU[activeCategory][0];
+    let viewMode = "home"; // "home" | "board"
+    let activeCategory = null;
+    let activeBoard = null;
     let selectedPostId = null;
 
     function getReactionCount(postId, key, base) {
-      return (storedReactions[postId]?.[key] ?? base);
+      return storedReactions[postId]?.[key] ?? base;
     }
 
     function toggleReaction(postId, key, base) {
@@ -478,25 +636,42 @@
         _clicked: { ...(current._clicked || {}), [key]: !current._clicked?.[key] }
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(storedReactions));
-      renderContent();
+      render();
+    }
+
+    function goHome() {
+      viewMode = "home";
+      activeCategory = null;
+      activeBoard = null;
+      selectedPostId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function selectCategory(cat) {
+      viewMode = "board";
       activeCategory = cat;
       activeBoard = MENU[cat][0];
       selectedPostId = null;
-      renderAll();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function selectBoard(board) {
+      viewMode = "board";
       activeBoard = board;
       selectedPostId = null;
-      renderAll();
+      render();
     }
 
     function openPost(postId) {
-      selectedPostId = postId;
-      renderContent();
+      const post = POSTS.find(p => p.id === postId);
+      if (!post) return;
+      viewMode = "board";
+      activeCategory = post.category;
+      activeBoard = post.board;
+      selectedPostId = post.id;
+      render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -504,117 +679,185 @@
       const nav = document.getElementById("topNav");
       nav.innerHTML = topCategories.map(cat => `
         <button
-          class="top-tab ${cat === activeCategory ? "active" : ""}"
+          type="button"
+          class="top-tab ${viewMode === "board" && cat === activeCategory ? "active" : ""}"
           onclick="selectCategory('${cat}')"
         >${cat}</button>
       `).join("");
     }
 
-    function renderSideNav() {
-      const side = document.getElementById("sideNav");
-      const boards = MENU[activeCategory];
-      side.innerHTML = `
-        <div class="side-heading">${activeCategory}</div>
-        ${boards.map(board => `
-          <button
-            class="side-item ${board === activeBoard ? "active" : ""}"
-            onclick="selectBoard('${board}')"
-          >${board}</button>
-        `).join("")}
+    function renderHome() {
+      const notices = POSTS
+        .filter(p => p.category === "공지사항")
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+
+      const latestPosts = POSTS
+        .filter(
+          p =>
+            p.category === "최근소식" ||
+            (p.category === "자료실" && p.board === "공개자료")
+        )
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+
+      return `
+        <main class="home-wrap">
+          <div class="home-grid">
+            <section class="panel" aria-label="공지사항">
+              <div class="panel-head">
+                <h2 class="panel-title">공지사항</h2>
+                <button type="button" class="panel-link" onclick="selectCategory('공지사항')">더보기 &gt;</button>
+              </div>
+              ${
+                notices.length
+                  ? notices.map(p => `
+                      <div class="mini-post" onclick="openPost('${p.id}')">
+                        <div class="mini-meta">${p.board} · ${p.date}</div>
+                        <div class="mini-title">${p.title}</div>
+                      </div>
+                    `).join("")
+                  : `<div class="empty-box">등록된 공지사항이 없습니다.</div>`
+              }
+            </section>
+
+            <section class="panel" aria-label="일정표">
+              <div class="panel-head">
+                <h2 class="panel-title">일정표</h2>
+                <span class="board-tag">주요 일정</span>
+              </div>
+              <div class="schedule-list">
+                ${SCHEDULES.map(s => `
+                  <div class="schedule-item">
+                    <div class="schedule-date">${s.date}</div>
+                    <div class="schedule-name">${s.title}</div>
+                    <div class="schedule-loc">${s.loc}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <section class="panel" aria-label="최신 게시글">
+              <div class="panel-head">
+                <h2 class="panel-title">최신 게시글</h2>
+                <button type="button" class="panel-link" onclick="selectCategory('최근소식')">소식 보기 &gt;</button>
+              </div>
+              ${
+                latestPosts.length
+                  ? latestPosts.map(p => `
+                      <div class="mini-post" onclick="openPost('${p.id}')">
+                        <div class="mini-meta">${p.category} · ${p.board} · ${p.date}</div>
+                        <div class="mini-title">${p.title}</div>
+                      </div>
+                    `).join("")
+                  : `<div class="empty-box">최신 게시글이 없습니다.</div>`
+              }
+            </section>
+          </div>
+        </main>
       `;
     }
 
-    function renderContent() {
-      const main = document.getElementById("content");
+    function renderBoardView() {
+      const boards = MENU[activeCategory];
       const scopeLabel = STAFF_CATEGORIES.has(activeCategory)
         ? "협회원 구역 · 전체 열람 가능"
         : "공개 정보 구역";
 
+      let bodyHtml = "";
       if (selectedPostId) {
         const post = POSTS.find(p => p.id === selectedPostId);
-        if (!post) return;
-        const likeCount = getReactionCount(post.id, "like", post.reactions.like);
-        const cheerCount = getReactionCount(post.id, "cheer", post.reactions.cheer);
-        const liked = !!storedReactions[post.id]?._clicked?.like;
-        const cheered = !!storedReactions[post.id]?._clicked?.cheer;
+        if (post) {
+          const likeCount = getReactionCount(post.id, "like", post.reactions.like);
+          const cheerCount = getReactionCount(post.id, "cheer", post.reactions.cheer);
+          const liked = !!storedReactions[post.id]?._clicked?.like;
+          const cheered = !!storedReactions[post.id]?._clicked?.cheer;
 
-        main.innerHTML = `
-          <div class="board-banner">
-            <div>
+          bodyHtml = `
+            <div class="board-banner">
               <h2>${post.category} &gt; ${post.board}</h2>
+              <span class="board-tag">${scopeLabel}</span>
             </div>
+            <article class="detail-box">
+              <button type="button" class="btn" onclick="selectedPostId=null; render();">← 목록으로</button>
+              <div class="post-meta" style="margin-top:14px;">작성자: ${post.author} · ${post.date}</div>
+              <h2 style="margin:6px 0 0; font-size:21px;">${post.title}</h2>
+              <div class="detail-body">${post.body}</div>
+              <div class="reaction-bar">
+                <button type="button" class="btn ${liked ? "primary" : ""}" onclick="toggleReaction('${post.id}', 'like', ${post.reactions.like})">
+                  공감 ${likeCount}
+                </button>
+                <button type="button" class="btn ${cheered ? "primary" : ""}" onclick="toggleReaction('${post.id}', 'cheer', ${post.reactions.cheer})">
+                  응원 ${cheerCount}
+                </button>
+              </div>
+              <div class="notice-local">반응 수치는 현재 사용 중인 브라우저에만 임시 저장됩니다.</div>
+              <section class="comments-section">
+                <h3>댓글 및 반응 (${post.comments.length})</h3>
+                ${
+                  post.comments.length
+                    ? post.comments.map(c => `
+                        <div class="comment-item">
+                          <div class="comment-head">
+                            <span class="comment-role">${c.who} · ${c.role}</span>
+                            <span>${c.time}</span>
+                          </div>
+                          <div style="font-size:14px; line-height:1.5;">${c.text}</div>
+                        </div>
+                      `).join("")
+                    : `<div class="empty-box">아직 등록된 가상 인물 댓글이 없습니다.</div>`
+                }
+              </section>
+            </article>
+          `;
+        }
+      } else {
+        const filtered = POSTS.filter(
+          p => p.category === activeCategory && p.board === activeBoard
+        );
+        bodyHtml = `
+          <div class="board-banner">
+            <h2>${activeCategory} &gt; ${activeBoard}</h2>
             <span class="board-tag">${scopeLabel}</span>
           </div>
-
-          <article class="detail-box">
-            <button class="btn" onclick="selectedPostId=null; renderContent();">← 목록으로</button>
-            <div class="post-meta" style="margin-top:14px;">작성자: ${post.author} · ${post.date}</div>
-            <h2 style="margin:6px 0 0; font-size:21px;">${post.title}</h2>
-            <div class="detail-body">${post.body}</div>
-
-            <div class="reaction-bar">
-              <button class="btn ${liked ? "primary" : ""}" onclick="toggleReaction('${post.id}', 'like', ${post.reactions.like})">
-                공감 ${likeCount}
-              </button>
-              <button class="btn ${cheered ? "primary" : ""}" onclick="toggleReaction('${post.id}', 'cheer', ${post.reactions.cheer})">
-                응원 ${cheerCount}
-              </button>
-            </div>
-            <div class="notice-local">반응 수치는 현재 사용 중인 브라우저에만 임시 저장됩니다.</div>
-
-            <section class="comments-section">
-              <h3>댓글 및 반응 (${post.comments.length})</h3>
-              ${
-                post.comments.length
-                  ? post.comments.map(c => `
-                      <div class="comment-item">
-                        <div class="comment-head">
-                          <span class="comment-role">${c.who} · ${c.role}</span>
-                          <span>${c.time}</span>
-                        </div>
-                        <div style="font-size:14px; line-height:1.5;">${c.text}</div>
-                      </div>
-                    `).join("")
-                  : `<div class="empty-box">아직 등록된 가상 인물 댓글이 없습니다.</div>`
-              }
-            </section>
-          </article>
+          ${
+            filtered.length
+              ? filtered.map(p => `
+                  <div class="post-card" onclick="openPost('${p.id}')">
+                    <div class="post-meta">${p.author} · ${p.date} · 댓글 ${p.comments.length}</div>
+                    <h3 class="post-title">${p.title}</h3>
+                    <p class="post-excerpt">${p.body.replace(/\n/g, " ")}</p>
+                  </div>
+                `).join("")
+              : `<div class="empty-box">이 게시판에는 아직 등록된 게시글이 없습니다.</div>`
+          }
         `;
-        return;
       }
 
-      const filtered = POSTS.filter(
-        p => p.category === activeCategory && p.board === activeBoard
-      );
-
-      main.innerHTML = `
-        <div class="board-banner">
-          <div>
-            <h2>${activeCategory} &gt; ${activeBoard}</h2>
-          </div>
-          <span class="board-tag">${scopeLabel}</span>
+      return `
+        <div class="layout">
+          <aside class="side-nav" aria-label="하위 게시판">
+            <div class="side-heading">${activeCategory}</div>
+            ${boards.map(board => `
+              <button
+                type="button"
+                class="side-item ${board === activeBoard ? "active" : ""}"
+                onclick="selectBoard('${board}')"
+              >${board}</button>
+            `).join("")}
+          </aside>
+          <main class="content">${bodyHtml}</main>
         </div>
-        ${
-          filtered.length
-            ? filtered.map(p => `
-                <div class="post-card" onclick="openPost('${p.id}')">
-                  <div class="post-meta">${p.author} · ${p.date} · 댓글 ${p.comments.length}</div>
-                  <h3 class="post-title">${p.title}</h3>
-                  <p class="post-excerpt">${p.body.replace(/\n/g, " ")}</p>
-                </div>
-              `).join("")
-            : `<div class="empty-box">이 게시판에는 아직 등록된 게시글이 없습니다.</div>`
-        }
       `;
     }
 
-    function renderAll() {
+    function render() {
       renderTopNav();
-      renderSideNav();
-      renderContent();
+      const root = document.getElementById("viewRoot");
+      root.innerHTML = viewMode === "home" ? renderHome() : renderBoardView();
     }
 
-    renderAll();
+    render();
   </script>
 </body>
 </html>
