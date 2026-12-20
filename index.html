@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>히어로 세계관 협회 아카이브</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #111622; color: #eef2f7; }
+    header { padding: 16px; border-bottom: 1px solid #29354d; background: #172033; }
+    nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; background: #121a29; }
+    button { padding: 8px 14px; border: 1px solid #354666; border-radius: 8px; background: #1b263d; color: #eef2f7; cursor: pointer; white-space: nowrap; }
+    button.active { background: #3b82f6; border-color: #3b82f6; }
+    main { max-width: 820px; margin: 0 auto; padding: 20px 16px; }
+    .card { border: 1px solid #29354d; border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #161f31; cursor: pointer; }
+    .meta { font-size: 13px; color: #9fb0cc; margin-bottom: 6px; }
+    .comment { border-top: 1px solid #29354d; padding-top: 10px; margin-top: 10px; font-size: 14px; }
+    .back { margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0; font-size:20px;">히어로 세계관 협회 통합 아카이브</h1>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="app"></main>
+
+  <script>
+    const categories = ["소개", "공지사항", "자료실", "기록실", "익명게시판"];
+    const posts = [
+      {
+        id: "1", category: "소개", title: "협회 정보 열람 안내", date: "2026-12-20",
+        body: "시민과 현장 요원이 공개 기록을 확인하는 공간입니다.",
+        comments: [{ who: "기록실 김인턴", text: "초안 업로드 완료했습니다." }]
+      },
+      {
+        id: "2", category: "공지사항", title: "3구역 경보 발령 기준 변경", date: "2026-12-19",
+        body: "B등급 이상 출동 시 인근 지하 대피소 안내가 우선됩니다.",
+        comments: [{ who: "가디언-04", text: "현장 전파 확인했습니다." }]
+      },
+      {
+        id: "3", category: "자료실", title: "방호복 세척 및 점검 매뉴얼", date: "2026-12-18",
+        body: "전투 후 잔여 분진은 24시간 이내에 제거해야 합니다.",
+        comments: []
+      },
+      {
+        id: "4", category: "기록실", title: "남동구 정전 복구 로그", date: "2026-12-17",
+        body: "변전소 안정화 완료. 추가 피해 보고 없음.",
+        comments: [{ who: "익명_주민", text: "불 들어와서 다행이에요." }]
+      },
+      {
+        id: "5", category: "익명게시판", title: "어제 밤 하늘에 빛 본 사람?", date: "2026-12-16",
+        body: "23시쯤 푸른 섬광이 두 번 보였는데 훈련인가요?",
+        comments: [{ who: "익명_09", text: "저도 봤어요. 공식 공지는 아직 없네요." }]
+      }
+    ];
+
+    let activeCat = "소개";
+    let selectedId = null;
+
+    function render() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = cat === activeCat ? "active" : "";
+        btn.onclick = () => { activeCat = cat; selectedId = null; render(); };
+        tabs.appendChild(btn);
+      });
+
+      const app = document.getElementById("app");
+      if (selectedId) {
+        const p = posts.find(x => x.id === selectedId);
+        app.innerHTML = `
+          <button class="back" onclick="selectedId=null; render();">← 목록으로</button>
+          <div class="card" style="cursor:default;">
+            <div class="meta">${p.category} · ${p.date}</div>
+            <h2 style="margin:0 0 10px;">${p.title}</h2>
+            <p style="line-height:1.6;">${p.body}</p>
+            <div class="comment">
+              <strong>반응·댓글 (${p.comments.length})</strong>
+              ${p.comments.map(c => `<p style="margin:8px 0 0;"><b>${c.who}:</b> ${c.text}</p>`).join("") || "<p style='color:#9fb0cc;'>등록된 댓글이 없습니다.</p>"}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const list = posts.filter(p => p.category === activeCat);
+      app.innerHTML = list.map(p => `
+        <div class="card" onclick="selectedId='${p.id}'; render();">
+          <div class="meta">${p.category} · ${p.date} · 댓글 ${p.comments.length}</div>
+          <h3 style="margin:0 0 6px;">${p.title}</h3>
+          <div style="color:#c4d1e6; font-size:14px;">${p.body.slice(0, 60)}...</div>
+        </div>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
