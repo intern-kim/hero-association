@@ -112,7 +112,7 @@
       background: var(--bg-surface);
     }
 
-    /* 게시판 모드 레이아웃: 좌측 세로 하위 게시판 + 우측 콘텐츠 */
+    /* 게시판 모드 레이아웃 */
     .layout {
       max-width: 1180px;
       margin: 0 auto;
@@ -172,7 +172,7 @@
       min-width: 0;
     }
 
-    /* 홈 대시보드 레이아웃: 좌 공지 / 중 일정표 / 우 최신글 */
+    /* 홈 대시보드 레이아웃 */
     .home-wrap {
       max-width: 1180px;
       margin: 0 auto;
@@ -308,6 +308,258 @@
       border: 1px solid var(--border);
     }
 
+    /* 전용 소개 페이지: 협회장 인삿말 */
+    .greeting-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .portrait-rect {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #111317;
+      border: 1px solid #000000;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #c8ced6;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .portrait-rect strong {
+      font-size: 14px;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .portrait-rect span {
+      font-size: 11px;
+      color: #9aa3b0;
+    }
+
+    .greeting-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .greeting-role {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--bg-silver);
+    }
+
+    .greeting-body p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+
+    .greeting-sign {
+      margin-top: 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* 전용 페이지: 외부 협력원 표 */
+    .page-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .page-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .partner-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .partner-table th,
+    .partner-table td {
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .partner-table th {
+      background: var(--bg-silver);
+      font-weight: 700;
+      color: var(--text-main);
+      width: 220px;
+    }
+
+    .partner-table td {
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .member-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: #f4f6f8;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* 전용 페이지: 조직도 */
+    .org-scroll {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .org-canvas {
+      min-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .org-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .org-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      text-align: center;
+      background: #f8f9fb;
+      font-size: 13px;
+      line-height: 1.4;
+      min-width: 138px;
+    }
+
+    .org-box.dark {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .org-box.mid {
+      background: var(--bg-silver);
+      font-weight: 700;
+    }
+
+    .org-box.org-partner {
+      background: #f1f3f6;
+      border-style: dashed;
+    }
+
+    .org-sub {
+      display: block;
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .org-vline {
+      width: 2px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    .org-cols {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(145px, 1fr));
+      gap: 12px;
+      border-top: 2px solid var(--border);
+      padding-top: 14px;
+      align-items: start;
+    }
+
+    .org-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-head {
+      border: 1px solid var(--accent);
+      background: #eef1f5;
+      border-radius: 6px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .org-team {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .org-partner-wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .org-partner-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-partner-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     .post-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -437,6 +689,15 @@
       .home-grid {
         grid-template-columns: 1fr;
       }
+
+      .greeting-card {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-rect {
+        max-width: 260px;
+        aspect-ratio: 4 / 3;
+      }
     }
 
     @media (max-width: 820px) {
@@ -472,6 +733,10 @@
         padding: 8px 12px;
         font-size: 13px;
       }
+
+      .partner-table th {
+        width: 130px;
+      }
     }
   </style>
 </head>
@@ -495,6 +760,45 @@
       "최근소식": ["보도자료", "행사 현장", "봉사 소식"],
       "자료실": ["공개자료", "비공개자료"],
       "협회원": ["소식", "히어로", "자유게시판", "익명게시판"]
+    };
+
+    const GREETING_DATA = {
+      name: "도재윤",
+      role: "A지구 히어로 협회장",
+      paragraphs: [
+        "안녕하십니까. A지구 히어로 협회장 도재윤입니다.",
+        "본 협회는 A지구에서 활동하는 약 1,000명 히어로의 보호와 안정적인 활동 지원을 위해 설립되었습니다. 그 초심을 이어 과거의 불투명하고 부정한 관행을 걷어내고, 더욱 공정하고 투명한 운영 체계를 확립하는 것을 최우선 목표로 삼고 있습니다.",
+        "시민의 안전을 위해 최전선에서 움직이는 히어로 여러분이 흔들림 없이 다음 걸음을 내딛을 수 있도록, 협회는 지속적인 소통과 현장 연구를 아끼지 않겠습니다. 여러분의 성장을 위해 끝까지 책임을 다하겠습니다."
+      ],
+      sign: "A지구 히어로 협회장 도재윤 올림"
+    };
+
+    const EXTERNAL_PARTNERS = [
+      {
+        affiliation: "해영고등학교",
+        members: ["김재웅 (교사)", "오맑음 (교사)"]
+      },
+      {
+        affiliation: "모빌협력사무소",
+        members: ["진청호", "유호석", "서이서"]
+      },
+      {
+        affiliation: "미산중학교",
+        members: ["이미연 (교사)"]
+      },
+      {
+        affiliation: "에이정비소",
+        members: ["주미래", "주현재"]
+      },
+      {
+        affiliation: "무소속",
+        members: ["차유영", "임채현", "고선화", "신지영"]
+      }
+    ];
+
+    const PARTNER_GROUPS = {
+      companies: ["샘하기술", "빌런종합연구회"],
+      hospitals: ["영원재병원", "불종대학병원"]
     };
 
     const SCHEDULES = [
@@ -574,19 +878,6 @@
         comments: []
       },
       {
-        id: "intro-greeting",
-        category: "협회 소개",
-        board: "협회장 인삿말",
-        date: "2026-12-01",
-        author: "협회장실",
-        title: "A지구 시민 여러분과 현장 요원께 드리는 말씀",
-        body: "A지구 히어로 협회는 재난 대응과 치안 보조를 넘어, 시민이 안심하고 일상을 이어갈 수 있는 공공 안전망을 지향합니다.",
-        reactions: { like: 84, cheer: 21 },
-        comments: [
-          { who: "기록실 김인턴", role: "기록관리국", time: "2시간 전", text: "인삿말 전문 반영 완료했습니다." }
-        ]
-      },
-      {
         id: "archive-private",
         category: "자료실",
         board: "비공개자료",
@@ -616,7 +907,7 @@
     const storedReactions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     const topCategories = Object.keys(MENU);
-    let viewMode = "home"; // "home" | "board"
+    let viewMode = "home";
     let activeCategory = null;
     let activeBoard = null;
     let selectedPostId = null;
@@ -712,7 +1003,7 @@
             <section class="panel" aria-label="공지사항">
               <div class="panel-head">
                 <h2 class="panel-title">공지사항</h2>
-                <button type="button" class="panel-link" onclick="selectCategory('공지사항')">더보기 &gt;</button>
+                <button type="button" class="panel-link" onclick="selectCategory('공지사항')">더보기 ></button>
               </div>
               ${
                 notices.length
@@ -745,7 +1036,7 @@
             <section class="panel" aria-label="최신 게시글">
               <div class="panel-head">
                 <h2 class="panel-title">최신 게시글</h2>
-                <button type="button" class="panel-link" onclick="selectCategory('최근소식')">소식 보기 &gt;</button>
+                <button type="button" class="panel-link" onclick="selectCategory('최근소식')">소식 보기 ></button>
               </div>
               ${
                 latestPosts.length
@@ -763,12 +1054,183 @@
       `;
     }
 
+    function renderGreetingPage() {
+      return `
+        <section class="greeting-card" aria-label="협회장 인삿말">
+          <div class="portrait-rect" role="img" aria-label="협회장 도재윤 인물 이미지 영역">
+            <strong>PRESIDENT</strong>
+            <span>PORTRAIT FRAME</span>
+          </div>
+          <div>
+            <h3 class="greeting-title">협회장 인삿말</h3>
+            <div class="greeting-role">${GREETING_DATA.role} · ${GREETING_DATA.name}</div>
+            <div class="greeting-body">
+              ${GREETING_DATA.paragraphs.map(p => `<p>${p}</p>`).join("")}
+            </div>
+            <div class="greeting-sign">${GREETING_DATA.sign}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPartnersPage() {
+      return `
+        <section class="page-card" aria-label="외부 협력원 명단">
+          <h3>소속별 외부 협력원</h3>
+          <table class="partner-table">
+            <thead>
+              <tr>
+                <th>소속 / 기관</th>
+                <th>성명 및 구분</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${EXTERNAL_PARTNERS.map(row => `
+                <tr>
+                  <td><strong>${row.affiliation}</strong></td>
+                  <td>
+                    <div class="chip-list">
+                      ${row.members.map(m => `<span class="member-chip">${m}</span>`).join("")}
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="page-card" aria-label="협력 단체">
+          <h3>협력 단체</h3>
+          <table class="partner-table">
+            <tbody>
+              <tr>
+                <th>협력업체</th>
+                <td>
+                  <div class="chip-list">
+                    ${PARTNER_GROUPS.companies.map(c => `<span class="member-chip">${c}</span>`).join("")}
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th>협력병원</th>
+                <td>
+                  <div class="chip-list">
+                    ${PARTNER_GROUPS.hospitals.map(h => `<span class="member-chip">${h}</span>`).join("")}
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    function renderOrgChartPage() {
+      const divisions = [
+        {
+          head: "통합관제본부",
+          chief: "長김지민",
+          teams: ["통신실", "상황실", "기록실"]
+        },
+        {
+          head: "현장본부",
+          chief: "長유성호",
+          teams: ["현장팀<br>현장1~20팀", "지원팀<br>지원1~10팀", "전략팀<br>전략1~5팀", "처리팀<br>처리1~8팀"]
+        },
+        {
+          head: "경영/운영본부",
+          chief: "長김선화",
+          teams: ["민원실", "피해보상팀<br>피해접수1~5팀<br>피해보상1~5팀", "인사복지실", "법무실", "재무회계실", "대외협력홍보실"]
+        },
+        {
+          head: "연구개발본부",
+          chief: "長이율빈",
+          teams: ["연구팀<br>기술연구1~5팀<br>능력연구1~5팀", "개발팀<br>장비개발1~3팀<br>능력개발1~3팀", "수리팀"]
+        },
+        {
+          head: "의료안전본부",
+          chief: "長금승민",
+          teams: ["의료팀<br>의료1~10팀", "심리상담팀", "안전관리팀"]
+        }
+      ];
+
+      return `
+        <div class="org-scroll" aria-label="A지구 히어로 협회 조직도">
+          <div class="org-canvas">
+            <div class="org-row">
+              <div class="org-box">고문자문위원회<span class="org-sub">長차지서</span></div>
+              <div class="org-box">이사회</div>
+              <div class="org-box dark">협회장<span class="org-sub">長도재윤</span></div>
+              <div class="org-box">감사위원회<span class="org-sub">長허윤석</span></div>
+              <div class="org-box org-partner">외부 감사팀</div>
+            </div>
+
+            <div class="org-row" style="justify-content:flex-end; padding-right:17%;">
+              <div class="org-box mid">감사징계팀<span class="org-sub">감사징계1~3팀</span></div>
+            </div>
+
+            <div class="org-vline"></div>
+
+            <div class="org-row">
+              <div class="org-box mid" style="min-width:190px;">사무총장<span class="org-sub">長박서애</span></div>
+            </div>
+
+            <div class="org-cols">
+              ${divisions.map(div => `
+                <div class="org-col">
+                  <div class="org-head">${div.head}<span class="org-sub">${div.chief}</span></div>
+                  ${div.teams.map(t => `<div class="org-team">${t}</div>`).join("")}
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="org-partner-wrap">
+              <div class="org-partner-group">
+                <div class="org-partner-label">협력업체</div>
+                <div class="org-box org-partner">샘하기술</div>
+                <div class="org-box org-partner">빌런종합연구회</div>
+              </div>
+              <div class="org-partner-group">
+                <div class="org-partner-label">협력병원</div>
+                <div class="org-box org-partner">영원재 병원</div>
+                <div class="org-box org-partner">불종대학병원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderBoardView() {
       const boards = MENU[activeCategory];
       const scopeLabel = getScopeLabel(activeCategory, activeBoard);
 
       let bodyHtml = "";
-      if (selectedPostId) {
+      if (activeCategory === "협회 소개" && activeBoard === "협회장 인삿말") {
+        bodyHtml = `
+          <div class="board-banner">
+            <h2>협회 소개 > 협회장 인삿말</h2>
+            <span class="board-tag">${scopeLabel}</span>
+          </div>
+          ${renderGreetingPage()}
+        `;
+      } else if (activeCategory === "협회 소개" && activeBoard === "외부 협력원") {
+        bodyHtml = `
+          <div class="board-banner">
+            <h2>협회 소개 > 외부 협력원</h2>
+            <span class="board-tag">${scopeLabel}</span>
+          </div>
+          ${renderPartnersPage()}
+        `;
+      } else if (activeCategory === "협회 소개" && activeBoard === "조직도") {
+        bodyHtml = `
+          <div class="board-banner">
+            <h2>협회 소개 > 조직도</h2>
+            <span class="board-tag">${scopeLabel}</span>
+          </div>
+          ${renderOrgChartPage()}
+        `;
+      } else if (selectedPostId) {
         const post = POSTS.find(p => p.id === selectedPostId);
         if (post) {
           const postScope = getScopeLabel(post.category, post.board);
@@ -779,7 +1241,7 @@
 
           bodyHtml = `
             <div class="board-banner">
-              <h2>${post.category} &gt; ${post.board}</h2>
+              <h2>${post.category} > ${post.board}</h2>
               <span class="board-tag">${postScope}</span>
             </div>
             <article class="detail-box">
@@ -821,7 +1283,7 @@
         );
         bodyHtml = `
           <div class="board-banner">
-            <h2>${activeCategory} &gt; ${activeBoard}</h2>
+            <h2>${activeCategory} > ${activeBoard}</h2>
             <span class="board-tag">${scopeLabel}</span>
           </div>
           ${
