@@ -74,6 +74,7 @@
       font-size: 12px;
       color: var(--text-muted);
       white-space: nowrap;
+      letter-spacing: 0.04em;
     }
 
     .top-nav {
@@ -480,7 +481,7 @@
       <button type="button" class="brand-btn" onclick="goHome()" title="홈으로 이동">
         <h1 class="brand-title">A지구 히어로 협회</h1>
       </button>
-      <span class="brand-sub">PUBLIC ARCHIVE · WHITE SILVER</span>
+      <span class="brand-sub">A HERO ASSOCIATION</span>
     </div>
     <nav class="top-nav" id="topNav" aria-label="주요 카테고리"></nav>
   </header>
@@ -495,8 +496,6 @@
       "자료실": ["공개자료", "비공개자료"],
       "협회원": ["소식", "히어로", "자유게시판", "익명게시판"]
     };
-
-    const STAFF_CATEGORIES = new Set(["협회원"]);
 
     const SCHEDULES = [
       { date: "2026-12-22 (화)", title: "3팀 중앙광장 공개 순찰", loc: "A지구 중앙광장" },
@@ -621,6 +620,12 @@
     let activeCategory = null;
     let activeBoard = null;
     let selectedPostId = null;
+
+    function getScopeLabel(category, board) {
+      if (category === "협회원") return "협회원 공개";
+      if (category === "자료실" && board === "비공개자료") return "협회원 공개";
+      return "일반 공개";
+    }
 
     function getReactionCount(postId, key, base) {
       return storedReactions[postId]?.[key] ?? base;
@@ -760,14 +765,13 @@
 
     function renderBoardView() {
       const boards = MENU[activeCategory];
-      const scopeLabel = STAFF_CATEGORIES.has(activeCategory)
-        ? "협회원 구역 · 전체 열람 가능"
-        : "공개 정보 구역";
+      const scopeLabel = getScopeLabel(activeCategory, activeBoard);
 
       let bodyHtml = "";
       if (selectedPostId) {
         const post = POSTS.find(p => p.id === selectedPostId);
         if (post) {
+          const postScope = getScopeLabel(post.category, post.board);
           const likeCount = getReactionCount(post.id, "like", post.reactions.like);
           const cheerCount = getReactionCount(post.id, "cheer", post.reactions.cheer);
           const liked = !!storedReactions[post.id]?._clicked?.like;
@@ -776,7 +780,7 @@
           bodyHtml = `
             <div class="board-banner">
               <h2>${post.category} &gt; ${post.board}</h2>
-              <span class="board-tag">${scopeLabel}</span>
+              <span class="board-tag">${postScope}</span>
             </div>
             <article class="detail-box">
               <button type="button" class="btn" onclick="selectedPostId=null; render();">← 목록으로</button>
