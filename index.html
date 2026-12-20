@@ -1249,7 +1249,7 @@
               <div class="post-meta" style="margin-top:14px;">작성자: ${post.author} · ${post.date}</div>
               <h2 style="margin:6px 0 0; font-size:21px;">${post.title}</h2>
               <div class="detail-body">${post.body}</div>
-              <div class="reaction-bar">
+<div class="reaction-bar">
                 <button type="button" class="btn ${liked ? "primary" : ""}" onclick="toggleReaction('${post.id}', 'like', ${post.reactions.like})">
                   공감 ${likeCount}
                 </button>
@@ -1257,7 +1257,6 @@
                   응원 ${cheerCount}
                 </button>
               </div>
-              <div class="notice-local">반응 수치는 현재 사용 중인 브라우저에만 임시 저장됩니다.</div>
               <section class="comments-section">
                 <h3>댓글 및 반응 (${post.comments.length})</h3>
                 ${
@@ -1271,7 +1270,7 @@
                           <div style="font-size:14px; line-height:1.5;">${c.text}</div>
                         </div>
                       `).join("")
-                    : `<div class="empty-box">아직 등록된 가상 인물 댓글이 없습니다.</div>`
+                    : `<div class="empty-box">아직 등록된 댓글이 없습니다.</div>`
                 }
               </section>
             </article>
