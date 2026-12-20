@@ -123,53 +123,52 @@
       align-items: start;
     }
 
-    .side-nav {
+.side-nav {
       position: sticky;
       top: 116px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 4px 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
     .side-heading {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      padding: 6px 10px 4px;
-      border-bottom: 1px solid var(--bg-silver);
-      margin-bottom: 4px;
+      padding: 4px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
     }
 
     .side-item {
       appearance: none;
       width: 100%;
       text-align: left;
-      border: 1px solid transparent;
-      border-radius: 6px;
+      border: none;
+      border-left: 2px solid transparent;
+      border-radius: 0;
       background: transparent;
-      color: var(--text-main);
-      padding: 10px 12px;
+      color: var(--text-muted);
+      padding: 9px 12px;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
     }
 
     .side-item:hover {
-      background: var(--bg-silver);
+      color: var(--text-main);
+      background: transparent;
     }
 
     .side-item.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 600;
-    }
-
-    .content {
-      min-width: 0;
+      background: transparent;
+      color: var(--text-main);
+      border-left-color: var(--accent);
+      font-weight: 800;
     }
 
     /* 홈 대시보드 레이아웃 */
@@ -281,31 +280,34 @@
       color: var(--text-muted);
     }
 
-    .board-banner {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 14px;
+.board-banner {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 4px 0 12px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 8px;
     }
 
     .board-banner h2 {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
+      font-weight: 800;
     }
 
     .board-tag {
       font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-silver);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* 전용 소개 페이지: 협회장 인삿말 */
@@ -727,11 +729,17 @@
         display: none;
       }
 
-      .side-item {
+.side-item {
         width: auto;
         white-space: nowrap;
-        padding: 8px 12px;
-        font-size: 13px;
+        padding: 8px 10px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      .side-item.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent);
       }
 
       .partner-table th {
